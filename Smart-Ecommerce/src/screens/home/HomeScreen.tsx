@@ -4,12 +4,16 @@ import AppSafeView from "../../components/views/AppSafeView"
 import ProductCard from "../../components/cards/ProductCard"
 import { products } from "../../data/products"
 import { vs, s } from "react-native-size-matters"
+import { useDispatch } from "react-redux"
+import { addIgnorePatterns } from "react-native/types_generated/Libraries/LogBox/Data/LogBoxData"
+import { addItemToCart } from "../../store/reducers/cartSlice"
 
 
 
 
 
 const HomeScreen = () => {
+    const dispatch = useDispatch()
     return (
         <AppSafeView>
             <HomeHeader />
@@ -22,7 +26,8 @@ const HomeScreen = () => {
                         imageURL={item.imageURL}
                         title={item.title}
                         price={item.price}
-                        onAddToCartPress={() => { }}
+                        onAddToCartPress={() => { dispatch(addItemToCart(item)) }}
+                   
                     />
                 )}
                 columnWrapperStyle={{

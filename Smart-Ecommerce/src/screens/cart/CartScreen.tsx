@@ -9,11 +9,13 @@ import { sharedPaddingHorizontal } from "../../styles/sharedStyles"
 import App from "../../../App"
 import AppButton from "../../components/buttons/AppButtons"
 import { useNavigation } from "@react-navigation/native"
-
+import { useSelector } from "react-redux"
+import { RootState } from "../../store/store"
 
  
 const CartScreen = () => {
     const navigation = useNavigation()
+    const { items } = useSelector((state: RootState) => state.cartSlice)
     return (
         <AppSafeView >
             <HomeHeader />
@@ -21,7 +23,7 @@ const CartScreen = () => {
 
             
             <FlatList 
-             data={products}
+             data={items}
              keyExtractor={(item) => item.id.toString()}
              renderItem={({item}) => {
                 return <CartItem {...item}/>

@@ -2,9 +2,10 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import FlashMessage from 'react-native-flash-message';
 
 import { NavigationContainer } from '@react-navigation/native';
+import { Provider } from 'react-redux';
 import MainAppStack from './src/navigation/MainAppStack';
 import { useFonts } from 'expo-font';
-
+import { store } from './src/store/store'
 
 export default function App() {
 
@@ -19,10 +20,13 @@ export default function App() {
 
   return (
     <>
-    <NavigationContainer>
+    <Provider store={store} >
+       <NavigationContainer>
       <FlashMessage position="top" />
       <MainAppStack />
     </NavigationContainer>
+    </Provider>
+   
     
     
     </>
